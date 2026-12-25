@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1280" viewBox="0 0 1600 1280" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+  <rect width="1600" height="1280" fill="#fff"/>
+
+  <!-- 1 normal -->
+  <text x="50" y="70" font-size="46" font-weight="bold" text-anchor="start">1　普通のファイル：最後のブロックに余りが出る</text>
+  <rect x="50" y="110" width="380" height="170" rx="20" fill="#ffe8cc" stroke="#d9480f" stroke-width="5"/>
+  <text x="240" y="180" font-size="42" font-weight="bold">inode</text>
+  <text x="240" y="245" font-size="34">大きさ 9000</text>
+  <line x1="430" y1="195" x2="540" y2="195" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <g fill="#a5d8ff" stroke="#333" stroke-width="4"><rect x="550" y="135" width="200" height="120"/><rect x="760" y="135" width="200" height="120"/></g>
+  <rect x="970" y="135" width="200" height="120" fill="#fff" stroke="#333" stroke-width="4"/>
+  <rect x="970" y="135" width="40" height="120" fill="#a5d8ff" stroke="#333" stroke-width="4"/>
+  <g font-size="34"><text x="650" y="208">4096</text><text x="860" y="208">4096</text><text x="1090" y="208">余り</text></g>
+  <text x="860" y="315" font-size="36">長さ 9000 バイト、割り当て 12288 バイト</text>
+
+  <line x1="40" y1="370" x2="1560" y2="370" stroke="#999" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <!-- 2 sparse -->
+  <text x="50" y="450" font-size="46" font-weight="bold" text-anchor="start">2　穴あきファイル：書いていない所にはブロックがない</text>
+  <rect x="50" y="490" width="380" height="170" rx="20" fill="#ffe8cc" stroke="#d9480f" stroke-width="5"/>
+  <text x="240" y="560" font-size="42" font-weight="bold">inode</text>
+  <text x="240" y="625" font-size="34">大きさ 100MiB</text>
+  <line x1="430" y1="575" x2="540" y2="575" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="550" y="515" width="100" height="120" fill="#a5d8ff" stroke="#333" stroke-width="4"/>
+  <g fill="#fff" stroke="#999" stroke-width="3" stroke-dasharray="12 8">
+    <rect x="660" y="515" width="100" height="120"/><rect x="770" y="515" width="100" height="120"/><rect x="880" y="515" width="100" height="120"/><rect x="990" y="515" width="100" height="120"/><rect x="1100" y="515" width="100" height="120"/><rect x="1210" y="515" width="100" height="120"/><rect x="1320" y="515" width="100" height="120"/><rect x="1430" y="515" width="100" height="120"/>
+  </g>
+  <text x="1040" y="700" font-size="36">長さは 100MiB、割り当てはわずか（点線は割り当てなし）</text>
+
+  <line x1="40" y1="760" x2="1560" y2="760" stroke="#999" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <!-- 3 clone -->
+  <text x="50" y="840" font-size="46" font-weight="bold" text-anchor="start">3　クローン：書き換えたブロックだけ別になる</text>
+  <g fill="#ffe8cc" stroke="#d9480f" stroke-width="5">
+    <rect x="50" y="880" width="380" height="130" rx="20"/>
+    <rect x="50" y="1100" width="380" height="130" rx="20"/>
+  </g>
+  <g font-size="38" font-weight="bold"><text x="240" y="958">元の inode</text><text x="240" y="1178">クローンの inode</text></g>
+  <rect x="765" y="975" width="440" height="160" rx="12" fill="#e7f5ff" stroke="#333" stroke-width="4"/>
+  <g fill="#a5d8ff" stroke="#333" stroke-width="4">
+    <rect x="780" y="990" width="200" height="130"/><rect x="990" y="990" width="200" height="130"/>
+    <rect x="1220" y="880" width="200" height="130"/>
+    <rect x="1220" y="1100" width="200" height="130" fill="#ffd43b"/>
+  </g>
+  <g font-size="34">
+    <text x="880" y="1068">共有 A</text><text x="1090" y="1068">共有 B</text>
+    <text x="1320" y="958">元の C</text><text x="1320" y="1178">新しい C'</text>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="5">
+    <path d="M430 930 L770 1025" marker-end="url(#a)"/>
+    <path d="M430 1170 L770 1085" marker-end="url(#a)"/>
+    <path d="M430 910 L1210 910" marker-end="url(#a)"/>
+    <path d="M430 1200 L1210 1185" marker-end="url(#a)"/>
+  </g>
+</svg>

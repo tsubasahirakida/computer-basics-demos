@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="820" viewBox="0 0 800 820" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="820" fill="#fff"/>
+
+  <rect x="16" y="16" width="768" height="146" rx="12" fill="#eef4ff" stroke="#1c4f9c" stroke-width="3"/>
+  <text x="36" y="56" font-size="30" font-weight="bold">ユーザーモード（EL0）</text>
+  <rect x="36" y="76" width="728" height="66" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="400" y="117" font-size="24" text-anchor="middle">プログラム：fd に read / write</text>
+
+  <line x1="16" y1="216" x2="784" y2="216" stroke="#d9480f" stroke-width="5" stroke-dasharray="16 8"/>
+  <line x1="200" y1="166" x2="200" y2="272" stroke="#111" stroke-width="5" marker-end="url(#head)"/>
+  <text x="220" y="200" font-size="24" font-weight="bold">システムコール</text>
+
+  <rect x="16" y="278" width="768" height="330" rx="12" fill="#fff3e6" stroke="#d9480f" stroke-width="3"/>
+  <text x="36" y="320" font-size="30" font-weight="bold">カーネルモード（EL1）：カーネル</text>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="36" y="340" width="728" height="54" rx="8"/>
+    <rect x="36" y="424" width="356" height="66" rx="8"/>
+    <rect x="408" y="424" width="356" height="66" rx="8"/>
+    <rect x="36" y="520" width="728" height="70" rx="8" stroke-width="5"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="400" y="375">fd の表：番号から、相手の種類を見分ける</text>
+    <text x="214" y="465">ファイルシステム</text>
+    <text x="586" y="465">デバイスファイル（/dev）</text>
+    <text x="400" y="564" font-weight="bold">デバイスドライバ：機器ごとの操作を受け持つ</text>
+  </g>
+  <g stroke="#111" stroke-width="4">
+    <line x1="214" y1="394" x2="214" y2="420" marker-end="url(#head)"/>
+    <line x1="586" y1="394" x2="586" y2="420" marker-end="url(#head)"/>
+    <line x1="214" y1="490" x2="214" y2="516" marker-end="url(#head)"/>
+    <line x1="586" y1="490" x2="586" y2="516" marker-end="url(#head)"/>
+  </g>
+
+  <line x1="200" y1="612" x2="200" y2="678" stroke="#111" stroke-width="5" marker-end="url(#head)"/>
+  <text x="220" y="654" font-size="24">命令を出す</text>
+  <line x1="520" y1="678" x2="520" y2="614" stroke="#111" stroke-width="5" stroke-dasharray="14 6" marker-end="url(#head)"/>
+  <text x="540" y="654" font-size="24" font-weight="bold">割込み</text>
+
+  <rect x="16" y="684" width="768" height="120" rx="12" fill="#f3f3f3" stroke="#111" stroke-width="3"/>
+  <text x="36" y="724" font-size="30" font-weight="bold">デバイス（機器）</text>
+  <text x="400" y="775" font-size="24" text-anchor="middle">SSD、キーボード、ネットワーク、画面</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="880" viewBox="0 0 800 880" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="880" fill="#fff"/>
+
+  <rect x="16" y="16" width="500" height="120" rx="10" fill="#eef4ff" stroke="#1c4f9c" stroke-width="3"/>
+  <text x="266" y="66" font-size="28" font-weight="bold" text-anchor="middle">1 プログラムのバッファ</text>
+  <text x="266" y="108" font-size="22" text-anchor="middle">bufio や C の stdio（プロセスのメモリ）</text>
+
+  <line x1="80" y1="140" x2="80" y2="232" stroke="#111" stroke-width="5" marker-end="url(#head)"/>
+  <text x="102" y="180" font-size="24" font-weight="bold">write</text>
+  <text x="102" y="214" font-size="21">bufio では Flush が呼ぶ</text>
+
+  <rect x="16" y="236" width="500" height="120" rx="10" fill="#fff3e6" stroke="#d9480f" stroke-width="3"/>
+  <text x="266" y="286" font-size="28" font-weight="bold" text-anchor="middle">2 ページキャッシュ</text>
+  <text x="266" y="328" font-size="22" text-anchor="middle">カーネルが管理するメモリ</text>
+
+  <line x1="80" y1="360" x2="80" y2="452" stroke="#111" stroke-width="5" marker-end="url(#head)"/>
+  <text x="102" y="400" font-size="24" font-weight="bold">fsync</text>
+  <text x="102" y="434" font-size="21">何もしなくても、あとで OS が送る</text>
+
+  <rect x="16" y="456" width="500" height="120" rx="10" fill="#f3f3f3" stroke="#111" stroke-width="3"/>
+  <text x="266" y="506" font-size="28" font-weight="bold" text-anchor="middle">3 ドライブのキャッシュ</text>
+  <text x="266" y="548" font-size="22" text-anchor="middle">SSD などの中にあるメモリ</text>
+
+  <line x1="80" y1="580" x2="80" y2="672" stroke="#111" stroke-width="5" marker-end="url(#head)"/>
+  <text x="102" y="620" font-size="24" font-weight="bold">F_FULLFSYNC（macOS）</text>
+  <text x="102" y="654" font-size="21">Linux では fsync がここまで頼む</text>
+
+  <rect x="16" y="676" width="500" height="120" rx="10" fill="#fff" stroke="#111" stroke-width="6"/>
+  <text x="266" y="726" font-size="28" font-weight="bold" text-anchor="middle">記録される所</text>
+  <text x="266" y="768" font-size="22" text-anchor="middle">電源を切っても残る</text>
+
+  <path d="M540,20 H556 V132 H540" fill="none" stroke="#111" stroke-width="4"/>
+  <text x="572" y="62" font-size="21" font-weight="bold">プロセスが</text>
+  <text x="572" y="92" font-size="21" font-weight="bold">落ちると消える</text>
+
+  <path d="M748,20 H768 V576 H748" fill="none" stroke="#b42318" stroke-width="5" stroke-dasharray="14 6"/>
+  <g font-size="21" font-weight="bold" text-anchor="end" fill="#b42318">
+    <text x="748" y="260">OS が落ちる、</text>
+    <text x="748" y="292">電源が切れると</text>
+    <text x="748" y="324">消えることがある</text>
+  </g>
+
+  <text x="400" y="850" font-size="22" text-anchor="middle">番号の段を下るほど、待つ時間は長くなる</text>
+</svg>

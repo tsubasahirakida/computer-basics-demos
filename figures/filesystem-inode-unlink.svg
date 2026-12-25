@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+  <rect width="1600" height="1180" fill="#fff"/>
+
+  <!-- 1 -->
+  <text x="50" y="70" font-size="46" font-weight="bold" text-anchor="start">1　開いている：名前あり、fd あり</text>
+  <g stroke="#333" stroke-width="3" fill="#fff">
+    <rect x="50" y="110" width="430" height="90"/><rect x="50" y="220" width="430" height="90" fill="#dbe4ff"/>
+  </g>
+  <g font-size="38"><text x="265" y="168">名前 app.log</text><text x="265" y="278">プロセスの fd 3</text></g>
+  <line x1="480" y1="155" x2="620" y2="190" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <line x1="480" y1="265" x2="620" y2="230" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="630" y="125" width="460" height="170" rx="20" fill="#ffe8cc" stroke="#d9480f" stroke-width="5"/>
+  <text x="860" y="195" font-size="42" font-weight="bold">inode</text>
+  <text x="860" y="260" font-size="32">名前の数 1、開いている数 1</text>
+  <line x1="1090" y1="210" x2="1190" y2="210" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <g fill="#a5d8ff" stroke="#333" stroke-width="4"><rect x="1200" y="150" width="110" height="120"/><rect x="1320" y="150" width="110" height="120"/><rect x="1440" y="150" width="110" height="120"/></g>
+
+  <line x1="40" y1="370" x2="1560" y2="370" stroke="#999" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <!-- 2 -->
+  <text x="50" y="450" font-size="46" font-weight="bold" text-anchor="start">2　rm した：名前なし、fd あり（中身は残る）</text>
+  <rect x="50" y="490" width="430" height="90" fill="#fff" stroke="#999" stroke-width="3" stroke-dasharray="12 8"/>
+  <rect x="50" y="600" width="430" height="90" fill="#dbe4ff" stroke="#333" stroke-width="3"/>
+  <g font-size="38"><text x="265" y="548" fill="#666">名前は消えた</text><text x="265" y="658">プロセスの fd 3</text></g>
+  <line x1="480" y1="645" x2="620" y2="610" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="630" y="505" width="460" height="170" rx="20" fill="#ffe8cc" stroke="#d9480f" stroke-width="5"/>
+  <text x="860" y="575" font-size="42" font-weight="bold">inode</text>
+  <text x="860" y="640" font-size="32">名前の数 0、開いている数 1</text>
+  <line x1="1090" y1="590" x2="1190" y2="590" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <g fill="#a5d8ff" stroke="#333" stroke-width="4"><rect x="1200" y="530" width="110" height="120"/><rect x="1320" y="530" width="110" height="120"/><rect x="1440" y="530" width="110" height="120"/></g>
+
+  <line x1="40" y1="750" x2="1560" y2="750" stroke="#999" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <!-- 3 -->
+  <text x="50" y="830" font-size="46" font-weight="bold" text-anchor="start">3　閉じた（または終了した）：ここで解放</text>
+  <g fill="#fff" stroke="#999" stroke-width="3" stroke-dasharray="12 8">
+    <rect x="50" y="870" width="430" height="90"/><rect x="50" y="980" width="430" height="90"/>
+    <rect x="630" y="885" width="460" height="170" rx="20"/>
+    <rect x="1200" y="910" width="110" height="120"/><rect x="1320" y="910" width="110" height="120"/><rect x="1440" y="910" width="110" height="120"/>
+  </g>
+  <g font-size="38" fill="#666"><text x="265" y="928">名前はない</text><text x="265" y="1038">fd は閉じた</text><text x="860" y="955">inode も解放</text><text x="860" y="1018" font-size="32">名前の数 0、開いている数 0</text><text x="1375" y="1090">空きブロック</text></g>
+</svg>

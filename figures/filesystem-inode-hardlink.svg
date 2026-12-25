@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+  <rect width="1600" height="900" fill="#fff"/>
+  <text x="800" y="70" font-size="50" font-weight="bold">名前は番号を指し、中身の場所は inode が持つ</text>
+
+  <text x="290" y="160" font-size="40" font-weight="bold">ディレクトリ</text>
+  <text x="290" y="206" font-size="32">（名前と番号の対応表）</text>
+  <g stroke="#333" stroke-width="3">
+    <rect x="50" y="230" width="300" height="80" fill="#dbe4ff"/><rect x="350" y="230" width="180" height="80" fill="#dbe4ff"/>
+    <rect x="50" y="310" width="300" height="100" fill="#fff"/><rect x="350" y="310" width="180" height="100" fill="#fff"/>
+    <rect x="50" y="410" width="300" height="100" fill="#fff"/><rect x="350" y="410" width="180" height="100" fill="#fff"/>
+  </g>
+  <g font-size="38">
+    <text x="200" y="283" font-weight="bold">名前</text><text x="440" y="283" font-weight="bold">番号</text>
+    <text x="200" y="374" font-family="Menlo, monospace">one.txt</text><text x="440" y="374" font-family="Menlo, monospace">100</text>
+    <text x="200" y="474" font-family="Menlo, monospace">two.txt</text><text x="440" y="474" font-family="Menlo, monospace">100</text>
+  </g>
+
+  <line x1="530" y1="360" x2="640" y2="360" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <line x1="530" y1="460" x2="640" y2="460" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+
+  <rect x="650" y="150" width="480" height="620" rx="20" fill="#ffe8cc" stroke="#d9480f" stroke-width="5"/>
+  <text x="890" y="215" font-size="48" font-weight="bold">inode 100</text>
+  <line x1="680" y1="245" x2="1100" y2="245" stroke="#d9480f" stroke-width="3"/>
+  <g font-size="38" text-anchor="start">
+    <text x="690" y="310">種類：普通のファイル</text>
+    <text x="690" y="380">大きさ：9000 バイト</text>
+    <text x="690" y="450">権限：rw-r--r--</text>
+    <text x="690" y="520">所有者、時刻</text>
+    <text x="690" y="590">リンク数：2</text>
+    <text x="690" y="660">中身の場所 →</text>
+  </g>
+  <text x="890" y="735" font-size="36" font-weight="bold">名前は入っていない</text>
+
+  <line x1="1130" y1="400" x2="1240" y2="270" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <line x1="1130" y1="460" x2="1240" y2="460" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <line x1="1130" y1="520" x2="1240" y2="650" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+
+  <text x="1400" y="150" font-size="40" font-weight="bold">ブロック</text>
+  <g stroke="#333" stroke-width="4">
+    <rect x="1250" y="180" width="300" height="180" fill="#a5d8ff"/>
+    <rect x="1250" y="370" width="300" height="180" fill="#a5d8ff"/>
+    <rect x="1250" y="560" width="300" height="180" fill="#fff"/>
+    <rect x="1250" y="560" width="300" height="40" fill="#a5d8ff"/>
+  </g>
+  <g font-size="38">
+    <text x="1400" y="283">4096 バイト</text>
+    <text x="1400" y="473">4096 バイト</text>
+    <text x="1400" y="660">808 バイト</text>
+    <text x="1400" y="712" font-size="34">（残りは余り）</text>
+  </g>
+  <text x="800" y="850" font-size="34">番号と大きさは説明用の例</text>
+</svg>

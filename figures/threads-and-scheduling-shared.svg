@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <rect width="800" height="600" fill="#fff"/>
+  <rect x="20" y="20" width="760" height="560" rx="14" fill="none" stroke="#111" stroke-width="3"/>
+  <text x="44" y="64" font-size="30" font-weight="bold">1つのプロセス</text>
+
+  <rect x="44" y="88" width="712" height="200" rx="10" fill="#eef4ff" stroke="#111" stroke-width="2"/>
+  <text x="66" y="128" font-size="26" font-weight="bold">全部のスレッドで共有するもの</text>
+  <g stroke="#111" stroke-width="2" fill="#fff">
+    <rect x="66" y="150" width="200" height="112" rx="8"/>
+    <rect x="300" y="150" width="200" height="112" rx="8"/>
+    <rect x="534" y="150" width="200" height="112" rx="8"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="166" y="198">コード</text>
+    <text x="166" y="234">（命令）</text>
+    <text x="400" y="198">ヒープと</text>
+    <text x="400" y="234">グローバル変数</text>
+    <text x="634" y="198">開いている</text>
+    <text x="634" y="234">ファイル（fd）</text>
+  </g>
+
+  <text x="44" y="338" font-size="26" font-weight="bold">スレッドごとに持つもの</text>
+  <g stroke="#111" stroke-width="2" fill="#f3f3f3">
+    <rect x="44" y="360" width="340" height="196" rx="10"/>
+    <rect x="416" y="360" width="340" height="196" rx="10"/>
+  </g>
+  <g font-size="26" font-weight="bold">
+    <text x="66" y="402">スレッド1</text>
+    <text x="438" y="402">スレッド2</text>
+  </g>
+  <g stroke="#111" stroke-width="2" fill="#fff">
+    <rect x="66" y="420" width="296" height="52" rx="6"/>
+    <rect x="66" y="486" width="296" height="52" rx="6"/>
+    <rect x="438" y="420" width="296" height="52" rx="6"/>
+    <rect x="438" y="486" width="296" height="52" rx="6"/>
+  </g>
+  <g font-size="23" text-anchor="middle">
+    <text x="214" y="454">スタック</text>
+    <text x="214" y="520">レジスタ（PC を含む）</text>
+    <text x="586" y="454">スタック</text>
+    <text x="586" y="520">レジスタ（PC を含む）</text>
+  </g>
+</svg>

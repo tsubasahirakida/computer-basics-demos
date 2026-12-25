@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <rect width="1600" height="760" fill="#fff"/>
+  <text x="800" y="70" font-size="52" font-weight="bold">rwxr-xr-x は 755</text>
+
+  <g font-size="44" font-weight="bold">
+    <text x="575" y="160">所有者</text><text x="955" y="160">グループ</text><text x="1335" y="160">その他</text>
+  </g>
+  <text x="200" y="260" font-size="40">記号</text>
+  <g font-size="64" font-family="Menlo, monospace">
+    <text x="465" y="265">r</text><text x="575" y="265">w</text><text x="685" y="265">x</text>
+    <text x="845" y="265">r</text><text x="955" y="265">-</text><text x="1065" y="265">x</text>
+    <text x="1225" y="265">r</text><text x="1335" y="265">-</text><text x="1445" y="265">x</text>
+  </g>
+  <text x="200" y="385" font-size="40">ビット</text>
+  <g fill="#dbe4ff" stroke="#333" stroke-width="3">
+    <rect x="410" y="315" width="110" height="110"/><rect x="520" y="315" width="110" height="110"/><rect x="630" y="315" width="110" height="110"/>
+    <rect x="790" y="315" width="110" height="110"/><rect x="900" y="315" width="110" height="110" fill="#fff"/><rect x="1010" y="315" width="110" height="110"/>
+    <rect x="1170" y="315" width="110" height="110"/><rect x="1280" y="315" width="110" height="110" fill="#fff"/><rect x="1390" y="315" width="110" height="110"/>
+  </g>
+  <g font-size="72" font-family="Menlo, monospace">
+    <text x="465" y="396">1</text><text x="575" y="396">1</text><text x="685" y="396">1</text>
+    <text x="845" y="396">1</text><text x="955" y="396">0</text><text x="1065" y="396">1</text>
+    <text x="1225" y="396">1</text><text x="1335" y="396">0</text><text x="1445" y="396">1</text>
+  </g>
+  <text x="200" y="500" font-size="40">各桁の重み</text>
+  <g font-size="48">
+    <text x="465" y="500">4</text><text x="575" y="500">2</text><text x="685" y="500">1</text>
+    <text x="845" y="500">4</text><text x="955" y="500">2</text><text x="1065" y="500">1</text>
+    <text x="1225" y="500">4</text><text x="1335" y="500">2</text><text x="1445" y="500">1</text>
+  </g>
+  <g font-size="44">
+    <text x="575" y="590">4+2+1</text><text x="955" y="590">4+1</text><text x="1335" y="590">4+1</text>
+  </g>
+  <text x="200" y="690" font-size="40">8進数の1桁</text>
+  <g fill="#ffe8cc" stroke="#d9480f" stroke-width="5">
+    <rect x="520" y="630" width="110" height="90"/><rect x="900" y="630" width="110" height="90"/><rect x="1280" y="630" width="110" height="90"/>
+  </g>
+  <g font-size="64" font-weight="bold">
+    <text x="575" y="698">7</text><text x="955" y="698">5</text><text x="1335" y="698">5</text>
+  </g>
+</svg>

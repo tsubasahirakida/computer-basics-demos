@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1030" viewBox="0 0 800 1030" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d9480f"/>
+    </marker>
+  </defs>
+  <rect width="800" height="1030" fill="#fff"/>
+
+  <text x="20" y="40" font-size="28" font-weight="bold">1 付け替える前</text>
+  <text x="20" y="82" font-size="22">echo</text>
+  <g stroke="#111" stroke-width="2" fill="#eef4ff">
+    <rect x="20" y="96" width="120" height="60"/>
+    <rect x="20" y="156" width="120" height="60"/>
+    <rect x="20" y="216" width="120" height="60"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="80" y="135">fd 0</text>
+    <text x="80" y="195">fd 1</text>
+    <text x="80" y="255">fd 2</text>
+  </g>
+  <rect x="520" y="156" width="240" height="60" rx="8" fill="#f3f3f3" stroke="#111" stroke-width="2"/>
+  <text x="640" y="195" font-size="24" text-anchor="middle">端末</text>
+  <g stroke="#111" stroke-width="3" fill="none">
+    <path d="M140,126 L516,172" marker-end="url(#head)"/>
+    <path d="M140,186 L516,186" marker-end="url(#head)"/>
+    <path d="M140,246 L516,200" marker-end="url(#head)"/>
+  </g>
+
+  <text x="20" y="336" font-size="28" font-weight="bold">2 echo hello &gt; out.txt</text>
+  <g stroke="#111" stroke-width="2" fill="#eef4ff">
+    <rect x="20" y="366" width="120" height="60"/>
+    <rect x="20" y="486" width="120" height="60"/>
+  </g>
+  <rect x="20" y="426" width="120" height="60" fill="#ffe8cc" stroke="#d9480f" stroke-width="5"/>
+  <g font-size="24" text-anchor="middle">
+    <text x="80" y="405">fd 0</text>
+    <text x="80" y="465" font-weight="bold">fd 1</text>
+    <text x="80" y="525">fd 2</text>
+  </g>
+  <g fill="#f3f3f3" stroke="#111" stroke-width="2">
+    <rect x="520" y="366" width="240" height="60" rx="8"/>
+    <rect x="520" y="486" width="240" height="60" rx="8"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="640" y="405">端末</text>
+    <text x="640" y="525">out.txt</text>
+  </g>
+  <g stroke="#111" stroke-width="3" fill="none">
+    <path d="M140,396 L516,396" marker-end="url(#head)"/>
+    <path d="M140,516 L516,416" marker-end="url(#head)"/>
+  </g>
+  <path d="M140,456 L516,510" stroke="#d9480f" stroke-width="6" fill="none" marker-end="url(#hot)"/>
+
+  <line x1="20" y1="584" x2="780" y2="584" stroke="#111" stroke-width="2" stroke-dasharray="10 8"/>
+
+  <text x="20" y="632" font-size="28" font-weight="bold">3 ls | wc -l</text>
+  <text x="20" y="678" font-size="22">ls</text>
+  <text x="660" y="678" font-size="22">wc -l</text>
+  <g stroke="#111" stroke-width="2" fill="#eef4ff">
+    <rect x="20" y="694" width="120" height="60"/>
+    <rect x="20" y="814" width="120" height="60"/>
+    <rect x="660" y="754" width="120" height="60"/>
+    <rect x="660" y="814" width="120" height="60"/>
+  </g>
+  <g fill="#ffe8cc" stroke="#d9480f" stroke-width="5">
+    <rect x="20" y="754" width="120" height="60"/>
+    <rect x="660" y="694" width="120" height="60"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="80" y="733">fd 0</text>
+    <text x="80" y="793" font-weight="bold">fd 1</text>
+    <text x="80" y="853">fd 2</text>
+    <text x="720" y="733" font-weight="bold">fd 0</text>
+    <text x="720" y="793">fd 1</text>
+    <text x="720" y="853">fd 2</text>
+  </g>
+  <rect x="270" y="734" width="260" height="80" rx="40" fill="#f3f3f3" stroke="#111" stroke-width="2"/>
+  <text x="400" y="769" font-size="24" text-anchor="middle">パイプ</text>
+  <text x="400" y="798" font-size="20" text-anchor="middle">カーネル内のバッファ</text>
+  <g stroke="#d9480f" stroke-width="6" fill="none">
+    <path d="M140,784 L264,780" marker-end="url(#hot)"/>
+    <path d="M530,764 L654,728" marker-end="url(#hot)"/>
+  </g>
+  <rect x="270" y="930" width="260" height="60" rx="8" fill="#f3f3f3" stroke="#111" stroke-width="2"/>
+  <text x="400" y="969" font-size="24" text-anchor="middle">端末</text>
+  <g stroke="#111" stroke-width="3" fill="none">
+    <path d="M80,874 L80,960 L266,960" marker-end="url(#head)"/>
+    <path d="M720,874 L720,960 L534,960" marker-end="url(#head)"/>
+  </g>
+  <text x="400" y="1018" font-size="20" text-anchor="middle">下の線は、端末につながったままの ls の fd 2 と wc の fd 1、2</text>
+</svg>
