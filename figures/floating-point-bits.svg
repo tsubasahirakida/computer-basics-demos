@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <rect width="1600" height="880" fill="#fff"/>
+  <text x="800" y="75" font-size="52" font-weight="bold">0.1 を float64 で持つときの64ビット</text>
+
+  <rect x="60" y="130" width="300" height="220" fill="#fff" stroke="#111" stroke-width="5"/>
+  <text x="210" y="190" font-size="44" font-weight="bold">符号</text>
+  <text x="210" y="260" font-size="80" font-family="Menlo, monospace">0</text>
+  <text x="210" y="322" font-size="38">1ビット（正）</text>
+
+  <rect x="390" y="130" width="1150" height="220" fill="#dbe4ff" stroke="#111" stroke-width="5"/>
+  <text x="965" y="190" font-size="44" font-weight="bold">指数（11ビット）</text>
+  <text x="965" y="260" font-size="80" font-family="Menlo, monospace">01111111011</text>
+  <text x="965" y="322" font-size="38">1019 − 1023 ＝ −4（2の −4 乗）</text>
+
+  <rect x="60" y="390" width="1480" height="340" fill="#ffe8cc" stroke="#111" stroke-width="5"/>
+  <text x="800" y="450" font-size="44" font-weight="bold">仮数（52ビット）</text>
+  <rect x="1124" y="602" width="160" height="90" fill="#fff" stroke="#d9480f" stroke-width="6"/>
+  <g font-size="68" font-family="Menlo, monospace" text-anchor="start">
+    <text x="270" y="550" textLength="1010">10011001100110011001100110</text>
+    <text x="270" y="668" textLength="1010">01100110011001100110011010</text>
+  </g>
+  <text x="800" y="780" font-size="40">1001 のくり返しは本当は続くが、桁が足りないので、</text>
+  <text x="800" y="836" font-size="40">近いほうに丸めた。末尾が 1010 になる（枠の部分）</text>
+</svg>

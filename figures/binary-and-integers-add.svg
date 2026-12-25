@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <rect width="1600" height="700" fill="#fff"/>
+  <text x="800" y="70" font-size="52" font-weight="bold">8ビットで 5 ＋ (-5) を筆算する</text>
+
+  <g font-family="Menlo, monospace" font-size="84">
+    <text x="420" y="210">0</text><text x="520" y="210">0</text><text x="620" y="210">0</text><text x="720" y="210">0</text><text x="820" y="210">0</text><text x="920" y="210">1</text><text x="1020" y="210">0</text><text x="1120" y="210">1</text>
+    <text x="180" y="330">+</text>
+    <text x="420" y="330">1</text><text x="520" y="330">1</text><text x="620" y="330">1</text><text x="720" y="330">1</text><text x="820" y="330">1</text><text x="920" y="330">0</text><text x="1020" y="330">1</text><text x="1120" y="330">1</text>
+    <text x="420" y="500">0</text><text x="520" y="500">0</text><text x="620" y="500">0</text><text x="720" y="500">0</text><text x="820" y="500">0</text><text x="920" y="500">0</text><text x="1020" y="500">0</text><text x="1120" y="500">0</text>
+  </g>
+  <line x1="150" y1="390" x2="1180" y2="390" stroke="#111" stroke-width="6"/>
+  <rect x="255" y="420" width="100" height="110" fill="#ffe8cc" stroke="#d9480f" stroke-width="6" stroke-dasharray="14 8"/>
+  <text x="305" y="500" font-family="Menlo, monospace" font-size="84">1</text>
+  <line x1="262" y1="525" x2="348" y2="425" stroke="#d9480f" stroke-width="7"/>
+
+  <text x="1350" y="210" font-size="56">5</text>
+  <text x="1350" y="330" font-size="56">-5</text>
+  <text x="1350" y="500" font-size="56">0</text>
+
+  <text x="720" y="625" font-size="46">9桁目にあふれた 1 は、8ビットに入らないので捨てる</text>
+  <line x1="305" y1="540" x2="305" y2="575" stroke="#d9480f" stroke-width="6"/>
+</svg>

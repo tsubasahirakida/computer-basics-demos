@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="920" viewBox="0 0 800 920" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="920" fill="#fff"/>
+
+  <!-- CPU -->
+  <rect x="16" y="16" width="768" height="444" rx="12" fill="#eef4ff" stroke="#1c4f9c" stroke-width="3"/>
+  <text x="36" y="54" font-size="30" font-weight="bold">CPU（コア1個ぶん）</text>
+
+  <rect x="36" y="76" width="356" height="110" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="52" y="112" font-size="24" font-weight="bold">命令レジスタ</text>
+  <text x="52" y="160" font-size="28" font-family="Menlo, monospace">ldr x9, [x0], #8</text>
+
+  <rect x="36" y="210" width="356" height="100" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="52" y="248" font-size="24" font-weight="bold">制御装置</text>
+  <text x="52" y="288" font-size="22">命令を解読して、指示を出す</text>
+
+  <rect x="36" y="334" width="356" height="100" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="52" y="372" font-size="24" font-weight="bold">演算装置</text>
+  <text x="52" y="412" font-size="22">足す、引く、比べる</text>
+
+  <rect x="416" y="76" width="348" height="358" rx="8" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="434" y="112" font-size="24" font-weight="bold">レジスタ</text>
+  <g font-size="26" font-family="Menlo, monospace">
+    <text x="434" y="160">x0</text><text x="500" y="160">A</text>
+    <text x="434" y="204">x1</text><text x="500" y="204">3</text>
+    <text x="434" y="248">x8</text><text x="500" y="248">0</text>
+    <text x="434" y="292">x9</text><text x="500" y="292">?</text>
+  </g>
+  <g font-size="20">
+    <text x="568" y="160">配列の番地</text>
+    <text x="568" y="204">残りの個数</text>
+    <text x="568" y="248">合計</text>
+    <text x="568" y="292">読んだ値</text>
+  </g>
+  <line x1="434" y1="318" x2="746" y2="318" stroke="#111" stroke-width="1"/>
+  <text x="434" y="362" font-size="26" font-family="Menlo, monospace">PC</text><text x="500" y="362" font-size="26" font-family="Menlo, monospace">0x18</text>
+  <text x="434" y="406" font-size="20">次に取り出す命令の番地</text>
+
+  <!-- arrows -->
+  <g stroke="#111" stroke-width="5" fill="none">
+    <line x1="150" y1="560" x2="150" y2="464" marker-end="url(#head)"/>
+    <line x1="500" y1="560" x2="500" y2="464" marker-end="url(#head)"/>
+    <line x1="668" y1="464" x2="668" y2="560" marker-end="url(#head)" stroke-dasharray="12 8"/>
+  </g>
+  <g font-size="24" font-weight="bold">
+    <text x="170" y="506">取り出す</text>
+    <text x="170" y="540" font-size="20" font-weight="normal">PC の番地から</text>
+    <text x="520" y="506">読む</text>
+    <text x="520" y="540" font-size="20" font-weight="normal">ldr</text>
+    <text x="686" y="506">書く</text>
+    <text x="686" y="540" font-size="20" font-weight="normal">str</text>
+  </g>
+
+  <!-- memory -->
+  <rect x="16" y="564" width="768" height="340" rx="12" fill="#f3f3f3" stroke="#111" stroke-width="3"/>
+  <text x="36" y="602" font-size="30" font-weight="bold">メモリ</text>
+
+  <text x="36" y="644" font-size="22">番地</text><text x="112" y="644" font-size="22">命令</text>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="104" y="656" width="290" height="50"/>
+    <rect x="104" y="706" width="290" height="50"/>
+    <rect x="104" y="756" width="290" height="50"/>
+    <rect x="104" y="806" width="290" height="50"/>
+  </g>
+  <rect x="104" y="656" width="290" height="50" fill="none" stroke="#111" stroke-width="5"/>
+  <g font-size="22" font-family="Menlo, monospace">
+    <text x="36" y="689">0x14</text><text x="116" y="689">ldr  x9, [x0], #8</text>
+    <text x="36" y="739">0x18</text><text x="116" y="739">add  x8, x9, x8</text>
+    <text x="36" y="789">0x1c</text><text x="116" y="789">subs x1, x1, #1</text>
+    <text x="36" y="839">0x20</text><text x="116" y="839">b.ne 0x14</text>
+  </g>
+
+  <text x="446" y="644" font-size="22">番地</text><text x="560" y="644" font-size="22">データ（配列 a）</text>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="552" y="656" width="200" height="50"/>
+    <rect x="552" y="706" width="200" height="50"/>
+    <rect x="552" y="756" width="200" height="50"/>
+  </g>
+  <g font-size="24" font-family="Menlo, monospace">
+    <text x="446" y="689">A</text><text x="642" y="689">1</text>
+    <text x="446" y="739">A+8</text><text x="642" y="739">2</text>
+    <text x="446" y="789">A+16</text><text x="642" y="789">3</text>
+  </g>
+  <text x="446" y="846" font-size="20">1個は8バイトなので、</text>
+  <text x="446" y="878" font-size="20">番地は8ずつ増える</text>
+</svg>

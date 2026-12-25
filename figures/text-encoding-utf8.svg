@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <rect width="1600" height="900" fill="#fff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+  <text x="800" y="72" font-size="50" font-weight="bold">「あ」U+3042 の16ビットを、3バイトの型に入れる</text>
+
+  <text x="800" y="160" font-size="40">番号 0x3042 を2進数にして、4・6・6ビットに分ける</text>
+  <g stroke="#111" stroke-width="4">
+    <rect x="260" y="190" width="300" height="120" fill="#ffe8cc"/><rect x="590" y="190" width="420" height="120" fill="#dbe4ff"/><rect x="1040" y="190" width="420" height="120" fill="#d3f9d8"/>
+  </g>
+  <g font-size="68" font-family="Menlo, monospace">
+    <text x="410" y="275">0011</text><text x="800" y="275">000001</text><text x="1250" y="275">000010</text>
+  </g>
+  <g stroke="#111" stroke-width="7" marker-end="url(#a)">
+    <line x1="410" y1="320" x2="410" y2="500"/><line x1="800" y1="320" x2="875" y2="500"/><line x1="1250" y1="320" x2="1340" y2="500"/>
+  </g>
+
+  <g stroke="#111" stroke-width="4">
+    <rect x="70" y="520" width="200" height="130" fill="#e9ecef"/><rect x="270" y="520" width="240" height="130" fill="#ffe8cc"/>
+    <rect x="570" y="520" width="120" height="130" fill="#e9ecef"/><rect x="690" y="520" width="340" height="130" fill="#dbe4ff"/>
+    <rect x="1090" y="520" width="120" height="130" fill="#e9ecef"/><rect x="1210" y="520" width="340" height="130" fill="#d3f9d8"/>
+  </g>
+  <g font-size="68" font-family="Menlo, monospace">
+    <text x="170" y="610">1110</text><text x="390" y="610">0011</text>
+    <text x="630" y="610">10</text><text x="860" y="610">000001</text>
+    <text x="1150" y="610">10</text><text x="1380" y="610">000010</text>
+  </g>
+  <g font-size="72" font-family="Menlo, monospace" font-weight="bold">
+    <text x="290" y="750">e3</text><text x="800" y="750">81</text><text x="1320" y="750">82</text>
+  </g>
+  <text x="800" y="840" font-size="38">灰色の部分は型で決まっている。色の付いた部分に番号のビットが入る</text>
+</svg>

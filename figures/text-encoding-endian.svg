@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <rect width="1600" height="820" fill="#fff"/>
+  <text x="800" y="75" font-size="50" font-weight="bold">32ビットの数 0x12345678 をメモリに置く順番</text>
+  <text x="800" y="140" font-size="38">12 がいちばん上の桁、78 がいちばん下の桁</text>
+
+  <text x="200" y="230" font-size="38">番地（小さい順）</text>
+  <g font-size="48" font-family="Menlo, monospace">
+    <text x="560" y="232">+0</text><text x="820" y="232">+1</text><text x="1080" y="232">+2</text><text x="1340" y="232">+3</text>
+  </g>
+
+  <text x="200" y="345" font-size="40" font-weight="bold">リトル</text>
+  <text x="200" y="398" font-size="40" font-weight="bold">エンディアン</text>
+  <g stroke="#111" stroke-width="4">
+    <rect x="440" y="290" width="240" height="140" fill="#ffe8cc"/><rect x="700" y="290" width="240" height="140" fill="#fff"/><rect x="960" y="290" width="240" height="140" fill="#fff"/><rect x="1220" y="290" width="240" height="140" fill="#dbe4ff"/>
+  </g>
+  <g font-size="76" font-family="Menlo, monospace">
+    <text x="560" y="386">78</text><text x="820" y="386">56</text><text x="1080" y="386">34</text><text x="1340" y="386">12</text>
+  </g>
+  <text x="560" y="478" font-size="36">下の桁が先</text>
+
+  <text x="200" y="595" font-size="40" font-weight="bold">ビッグ</text>
+  <text x="200" y="648" font-size="40" font-weight="bold">エンディアン</text>
+  <g stroke="#111" stroke-width="4">
+    <rect x="440" y="540" width="240" height="140" fill="#dbe4ff"/><rect x="700" y="540" width="240" height="140" fill="#fff"/><rect x="960" y="540" width="240" height="140" fill="#fff"/><rect x="1220" y="540" width="240" height="140" fill="#ffe8cc"/>
+  </g>
+  <g font-size="76" font-family="Menlo, monospace">
+    <text x="560" y="636">12</text><text x="820" y="636">34</text><text x="1080" y="636">56</text><text x="1340" y="636">78</text>
+  </g>
+  <text x="560" y="728" font-size="36">上の桁が先</text>
+  <text x="800" y="790" font-size="38">1バイトの中のビットの並びは変わらない。入れ替わるのはバイトの順番</text>
+</svg>

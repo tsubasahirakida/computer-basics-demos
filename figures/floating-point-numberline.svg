@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111">
+  <rect width="1600" height="980" fill="#fff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9480f"/></marker></defs>
+  <text x="800" y="70" font-size="50" font-weight="bold">float64 で表せる数は飛び飛び（●が表せる数）</text>
+
+  <text x="800" y="160" font-size="44" font-weight="bold">0.1 の付近：間隔は約 0.000000000000000014</text>
+  <line x1="80" y1="330" x2="1520" y2="330" stroke="#111" stroke-width="6"/>
+  <g>
+    <circle cx="260" cy="330" r="18"/><circle cx="860" cy="330" r="18"/><circle cx="1460" cy="330" r="18"/>
+  </g>
+  <g font-size="31" font-family="Menlo, monospace">
+    <text x="290" y="400">0.09999999999999999167…</text>
+    <text x="830" y="400">0.10000000000000000555…</text>
+    <text x="1320" y="400">0.10000000000000001942…</text>
+  </g>
+  <line x1="620" y1="300" x2="620" y2="360" stroke="#d9480f" stroke-width="10"/>
+  <text x="620" y="232" font-size="42" fill="#d9480f" font-weight="bold">本当の 0.1</text>
+  <path d="M620 270 Q740 220 850 305" fill="none" stroke="#d9480f" stroke-width="7" marker-end="url(#a)"/>
+  <text x="860" y="465" font-size="40">近いほうの数になる</text>
+
+  <line x1="80" y1="540" x2="1520" y2="540" stroke="#999" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <text x="800" y="620" font-size="44" font-weight="bold">10の16乗の付近：間隔は 2</text>
+  <line x1="80" y1="790" x2="1520" y2="790" stroke="#111" stroke-width="6"/>
+  <g>
+    <circle cx="260" cy="790" r="18"/><circle cx="860" cy="790" r="18"/><circle cx="1460" cy="790" r="18"/>
+  </g>
+  <g font-size="34" font-family="Menlo, monospace">
+    <text x="300" y="860">10000000000000000</text>
+    <text x="860" y="860">10000000000000002</text>
+    <text x="1340" y="860">10000000000000004</text>
+  </g>
+  <line x1="560" y1="760" x2="560" y2="820" stroke="#d9480f" stroke-width="10"/>
+  <text x="590" y="690" font-size="42" fill="#d9480f" font-weight="bold">10000000000000001</text>
+  <path d="M560 735 Q440 690 272 768" fill="none" stroke="#d9480f" stroke-width="7" marker-end="url(#a)"/>
+  <text x="800" y="935" font-size="40">真ん中のときは偶数の規則で左になる（＋1 が消える）</text>
+</svg>

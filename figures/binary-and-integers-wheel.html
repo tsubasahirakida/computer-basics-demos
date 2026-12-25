@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#fff}</style>
+<svg id="s" width="1600" height="1400" viewBox="0 0 1600 1400" font-family="'Hiragino Sans', sans-serif" text-anchor="middle" fill="#111"></svg>
+<script>
+const s = document.getElementById('s');
+const cx = 800, cy = 750, r = 500;
+const at = (deg, rad) => [cx + rad * Math.sin(deg * Math.PI / 180), cy - rad * Math.cos(deg * Math.PI / 180)];
+const add = (name, attrs, text) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  s.appendChild(e);
+  return e;
+};
+add('rect', {width: 1600, height: 1400, fill: '#fff'});
+add('text', {x: 800, y: 80, 'font-size': 56, 'font-weight': 'bold'}, 'int8 の値を輪に並べる');
+add('circle', {cx, cy, r, fill: 'none', stroke: '#999', 'stroke-width': 5});
+const marker = add('marker', {id: 'a', viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto'});
+const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+p.setAttribute('d', 'M0 0L10 5L0 10z');
+p.setAttribute('fill', '#111');
+marker.appendChild(p);
+const [ax, ay] = at(40, 300), [bx, by] = at(130, 300);
+add('path', {d: `M${ax} ${ay} A300 300 0 0 1 ${bx} ${by}`, fill: 'none', stroke: '#111', 'stroke-width': 8, 'marker-end': 'url(#a)'});
+add('text', {x: cx, y: cy - 20, 'font-size': 52}, '1 を足すと');
+add('text', {x: cx, y: cy + 50, 'font-size': 52}, '時計回りに1つ進む');
+const items = [
+  [0, '0', '00000000'], [30, '1', '00000001'], [55, '2', '00000010'], [90, '64', '01000000'],
+  [130, '126', '01111110'], [160, '127', '01111111'], [200, '-128', '10000000'], [230, '-127', '10000001'],
+  [270, '-64', '11000000'], [305, '-2', '11111110'], [330, '-1', '11111111']
+];
+for (const [deg, v, bits] of items) {
+  const [x, y] = at(deg, r);
+  const hot = v === '127' || v === '-128';
+  add('rect', {x: x - 112, y: y - 62, width: 224, height: 124, rx: 16, fill: hot ? '#ffe8cc' : '#fff', stroke: hot ? '#d9480f' : '#333', 'stroke-width': hot ? 8 : 3});
+  add('text', {x, y: y - 4, 'font-size': 56, 'font-weight': 'bold'}, v);
+  add('text', {x, y: y + 44, 'font-size': 38, 'font-family': 'Menlo, monospace'}, bits);
+}
+for (const deg of [72, 110, 250, 288]) {
+  const [x, y] = at(deg, r);
+  add('circle', {cx: x, cy: y, r: 26, fill: '#fff'});
+  add('text', {x, y: y + 16, 'font-size': 48}, '…');
+}
+add('text', {x: cx, y: cy + r - 130, 'font-size': 44, 'font-weight': 'bold'}, '127 の次は -128');
+</script>
