@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif; fill: #111; }
+</style>
+<body>
+<svg id="s" width="800" height="920" viewBox="0 0 800 920">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+</svg>
+<script>
+// 4行4列の表を、1本の並びとして描く
+const svg = document.getElementById("s");
+const ns = "http://www.w3.org/2000/svg";
+function el(name, attrs, text) {
+  const e = document.createElementNS(ns, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+const fills = ["#cfe0ff", "#ffe2b8", "#d5f0d0", "#f3d4ee"];
+function cell(x, y, w, h, row, col, num) {
+  el("rect", { x, y, width: w, height: h, fill: fills[row], stroke: "#111", "stroke-width": 1.5 });
+  el("text", { x: x + w / 2, y: y + h / 2 + 8, "text-anchor": "middle", "font-size": 22 }, `${row},${col}`);
+}
+
+el("text", { x: 24, y: 40, "font-size": 28, "font-weight": "bold" }, "表（行,列）");
+for (let r = 0; r < 4; r++) {
+  for (let c = 0; c < 4; c++) cell(250 + c * 80, 60 + r * 50, 80, 50, r, c);
+}
+
+el("text", { x: 24, y: 318, "font-size": 28, "font-weight": "bold" }, "メモリの上は1本の並び（行ごとに続く）");
+for (let i = 0; i < 16; i++) cell(16 + i * 48, 336, 48, 52, Math.floor(i / 4), i % 4);
+
+// たどり方。番号は読む順
+function track(y, title, note, order) {
+  el("text", { x: 24, y, "font-size": 28, "font-weight": "bold" }, title);
+  el("text", { x: 24, y: y + 36, "font-size": 22 }, note);
+  const top = y + 120;
+  for (let i = 0; i < 16; i++) cell(16 + i * 48, top, 48, 52, Math.floor(i / 4), i % 4);
+  for (let k = 0; k < 4; k++) {
+    const a = 16 + order[k] * 48 + 24;
+    const b = 16 + order[k + 1] * 48 + 24;
+    const h = Math.min(60, 24 + Math.abs(b - a) * 0.12);
+    el("path", {
+      d: `M${a},${top - 4} C${a},${top - 4 - h} ${b},${top - 4 - h} ${b},${top - 6}`,
+      fill: "none", stroke: "#111", "stroke-width": 3, "marker-end": "url(#head)",
+    });
+  }
+  for (let k = 0; k < 5; k++) {
+    el("text", { x: 16 + order[k] * 48 + 24, y: top + 80, "text-anchor": "middle", "font-size": 22, "font-weight": "bold" }, k + 1);
+  }
+}
+track(440, "行順：隣を順に読む", "同じキャッシュラインの中を続けて使える（下の数字は読む順）", [0, 1, 2, 3, 4]);
+track(696,"列順：4つ先へ飛びながら読む", "実際の大きさでは、毎回 32 KB 先へ飛ぶ（n = 4096 の場合）", [0, 4, 8, 12, 1]);
+</script>
+</body>
+</html>

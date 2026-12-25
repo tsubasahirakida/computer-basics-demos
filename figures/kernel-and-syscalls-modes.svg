@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="900" fill="#fff"/>
+
+  <rect x="16" y="16" width="768" height="210" rx="12" fill="#eef4ff" stroke="#1c4f9c" stroke-width="3"/>
+  <text x="36" y="56" font-size="30" font-weight="bold">ユーザーモード（EL0）</text>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="36" y="80" width="232" height="70" rx="8"/>
+    <rect x="284" y="80" width="232" height="70" rx="8"/>
+    <rect x="532" y="80" width="232" height="70" rx="8"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="152" y="124">自分のプログラム</text>
+    <text x="400" y="124">シェル（zsh）</text>
+    <text x="648" y="124">ls などのコマンド</text>
+  </g>
+  <text x="400" y="200" font-size="24" text-anchor="middle">ハードウェアを操作する命令は実行できない</text>
+
+  <line x1="16" y1="306" x2="784" y2="306" stroke="#d9480f" stroke-width="5" stroke-dasharray="16 8"/>
+  <g stroke="#111" stroke-width="5" fill="none">
+    <line x1="60" y1="232" x2="60" y2="376" marker-end="url(#head)"/>
+    <line x1="366" y1="232" x2="366" y2="376" marker-end="url(#head)" stroke-dasharray="6 6"/>
+    <line x1="700" y1="382" x2="700" y2="238" marker-end="url(#head)"/>
+  </g>
+  <g font-size="24" font-weight="bold">
+    <text x="76" y="266">1 システムコール</text>
+    <text x="382" y="266">3 例外</text>
+    <text x="684" y="266" text-anchor="end">戻る（eret）</text>
+  </g>
+  <g font-size="21">
+    <text x="76" y="348">頼む（svc 命令）</text>
+    <text x="382" y="348">命令の失敗など</text>
+  </g>
+
+  <rect x="16" y="382" width="768" height="256" rx="12" fill="#fff3e6" stroke="#d9480f" stroke-width="3"/>
+  <text x="36" y="424" font-size="30" font-weight="bold">カーネルモード（EL1）：カーネル</text>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="36" y="448" width="356" height="52" rx="8"/>
+    <rect x="408" y="448" width="356" height="52" rx="8"/>
+    <rect x="36" y="508" width="356" height="52" rx="8"/>
+    <rect x="408" y="508" width="356" height="52" rx="8"/>
+    <rect x="36" y="568" width="728" height="52" rx="8"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="214" y="483">プロセスの管理</text>
+    <text x="586" y="483">メモリの管理</text>
+    <text x="214" y="543">ファイルシステム</text>
+    <text x="586" y="543">ネットワーク</text>
+    <text x="400" y="603">デバイスドライバ（機器ごとの違いを受け持つ）</text>
+  </g>
+
+  <g stroke="#111" stroke-width="5" fill="none">
+    <line x1="160" y1="642" x2="160" y2="724" marker-end="url(#head)"/>
+    <line x1="480" y1="724" x2="480" y2="644" marker-end="url(#head)" stroke-dasharray="14 6"/>
+  </g>
+  <text x="180" y="692" font-size="24">操作する</text>
+  <text x="500" y="678" font-size="24" font-weight="bold">2 割込み</text>
+  <text x="500" y="712" font-size="21">機器が知らせる</text>
+
+  <rect x="16" y="730" width="768" height="154" rx="12" fill="#f3f3f3" stroke="#111" stroke-width="3"/>
+  <text x="36" y="770" font-size="30" font-weight="bold">ハードウェア</text>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="36" y="796" width="130" height="62" rx="8"/>
+    <rect x="178" y="796" width="130" height="62" rx="8"/>
+    <rect x="320" y="796" width="140" height="62" rx="8"/>
+    <rect x="472" y="796" width="160" height="62" rx="8"/>
+    <rect x="644" y="796" width="120" height="62" rx="8"/>
+  </g>
+  <g font-size="22" text-anchor="middle">
+    <text x="101" y="835">CPU</text>
+    <text x="243" y="835">メモリ</text>
+    <text x="390" y="835">ストレージ</text>
+    <text x="552" y="835">ネットワーク</text>
+    <text x="704" y="835">タイマー</text>
+  </g>
+</svg>

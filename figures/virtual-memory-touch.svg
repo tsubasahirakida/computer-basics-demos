@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="760" viewBox="0 0 800 760" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="760" fill="#fff"/>
+
+  <!-- frame 1 -->
+  <rect x="12" y="12" width="776" height="342" rx="12" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="32" y="52" font-size="26" font-weight="bold">① malloc した直後</text>
+  <text x="32" y="94" font-size="21">仮想アドレス（予約しただけ）</text>
+  <g fill="#eef4ff" stroke="#1c4f9c" stroke-width="3" stroke-dasharray="9 7">
+    <rect x="32" y="108" width="170" height="64"/>
+    <rect x="218" y="108" width="170" height="64"/>
+    <rect x="404" y="108" width="170" height="64"/>
+    <rect x="590" y="108" width="170" height="64"/>
+  </g>
+  <g font-size="22" text-anchor="middle">
+    <text x="117" y="148">ページ 1</text>
+    <text x="303" y="148">ページ 2</text>
+    <text x="489" y="148">ページ 3</text>
+    <text x="675" y="148">ページ 4</text>
+  </g>
+  <text x="32" y="232" font-size="21">物理メモリ</text>
+  <g fill="#fff" stroke="#111" stroke-width="2">
+    <rect x="32" y="246" width="170" height="64"/>
+    <rect x="218" y="246" width="170" height="64"/>
+    <rect x="404" y="246" width="170" height="64"/>
+    <rect x="590" y="246" width="170" height="64"/>
+  </g>
+  <g font-size="21" text-anchor="middle">
+    <text x="117" y="286">使われない</text>
+    <text x="303" y="286">使われない</text>
+    <text x="489" y="286">使われない</text>
+    <text x="675" y="286">使われない</text>
+  </g>
+  <text x="32" y="340" font-size="19">VSZ は増える。RSS はほぼ変わらない</text>
+
+  <!-- frame 2 -->
+  <rect x="12" y="376" width="776" height="372" rx="12" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="32" y="416" font-size="26" font-weight="bold">② ページ 1 と 2 に書いた後</text>
+  <text x="32" y="458" font-size="21">仮想アドレス</text>
+  <g fill="#eef4ff" stroke="#1c4f9c" stroke-width="3">
+    <rect x="32" y="472" width="170" height="64"/>
+    <rect x="218" y="472" width="170" height="64"/>
+    <rect x="404" y="472" width="170" height="64" stroke-dasharray="9 7"/>
+    <rect x="590" y="472" width="170" height="64" stroke-dasharray="9 7"/>
+  </g>
+  <g font-size="22" text-anchor="middle">
+    <text x="117" y="512">ページ 1</text>
+    <text x="303" y="512">ページ 2</text>
+    <text x="489" y="512">ページ 3</text>
+    <text x="675" y="512">ページ 4</text>
+  </g>
+  <g stroke="#111" stroke-width="4" fill="none">
+    <line x1="117" y1="538" x2="117" y2="622" marker-end="url(#head)"/>
+    <line x1="303" y1="538" x2="303" y2="622" marker-end="url(#head)"/>
+  </g>
+  <g font-size="18">
+    <text x="130" y="588">書く</text>
+    <text x="316" y="588">書く</text>
+  </g>
+  <g stroke="#111" stroke-width="2">
+    <rect x="32" y="626" width="170" height="64" fill="#ffd8a8"/>
+    <rect x="218" y="626" width="170" height="64" fill="#ffd8a8"/>
+    <rect x="404" y="626" width="170" height="64" fill="#fff"/>
+    <rect x="590" y="626" width="170" height="64" fill="#fff"/>
+  </g>
+  <g font-size="21" text-anchor="middle">
+    <text x="117" y="666">割り当て</text>
+    <text x="303" y="666">割り当て</text>
+    <text x="489" y="666">使われない</text>
+    <text x="675" y="666">使われない</text>
+  </g>
+  <text x="32" y="728" font-size="19">書こうとしてページフォールトが起き、枠が割り当てられる（RSS が増える）</text>
+</svg>

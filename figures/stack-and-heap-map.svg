@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="900" fill="#fff"/>
+  <text x="24" y="40" font-size="24" font-weight="bold">番地の大きい側（上）</text>
+  <text x="776" y="40" font-size="19" text-anchor="end">箱の高さは大きさに比例しない</text>
+
+  <!-- MALLOC_LARGE -->
+  <rect x="230" y="60" width="546" height="84" rx="6" fill="#d3f9d8" stroke="#111" stroke-width="3"/>
+  <text x="250" y="96" font-size="24" font-weight="bold">ヒープ（大）　MALLOC_LARGE</text>
+  <text x="250" y="129" font-size="20">large: 0x4fc000000（malloc 16MB）</text>
+
+  <!-- libs -->
+  <rect x="230" y="172" width="546" height="64" rx="6" fill="#f3f3f3" stroke="#111" stroke-width="2"/>
+  <text x="250" y="212" font-size="22">共有ライブラリ（0x18ab24000 から）</text>
+
+  <!-- stack -->
+  <rect x="230" y="264" width="546" height="120" rx="6" fill="#ffe8cc" stroke="#111" stroke-width="3"/>
+  <text x="250" y="300" font-size="24" font-weight="bold">スタック　Stack（8176KB）</text>
+  <text x="250" y="334" font-size="20">stack: 0x16dad631c（ローカル変数）</text>
+  <text x="250" y="366" font-size="20">呼び出すたびに、下へ伸びる</text>
+  <line x1="740" y1="290" x2="740" y2="372" stroke="#111" stroke-width="5" marker-end="url(#head)"/>
+
+  <!-- guard -->
+  <rect x="230" y="384" width="546" height="76" rx="6" fill="#fff" stroke="#c92a2a" stroke-width="3" stroke-dasharray="10 7"/>
+  <text x="250" y="416" font-size="22" font-weight="bold">STACK GUARD（56MB）</text>
+  <text x="250" y="447" font-size="19">読み書きできない番地。あふれを検出する</text>
+
+  <!-- gap -->
+  <text x="503" y="510" font-size="22" text-anchor="middle">︙　使われていない番地　︙</text>
+
+  <!-- small heap -->
+  <rect x="230" y="544" width="546" height="84" rx="6" fill="#d3f9d8" stroke="#111" stroke-width="3"/>
+  <text x="250" y="580" font-size="24" font-weight="bold">ヒープ（小）　MALLOC_TINY</text>
+  <text x="250" y="613" font-size="20">small: 0x102b9dc50（malloc 64B）</text>
+
+  <!-- data -->
+  <rect x="230" y="644" width="546" height="76" rx="6" fill="#e5dbff" stroke="#111" stroke-width="3"/>
+  <text x="250" y="676" font-size="24" font-weight="bold">データ　__DATA</text>
+  <text x="250" y="707" font-size="20">data: 0x102330000（グローバル変数）</text>
+
+  <!-- text -->
+  <rect x="230" y="720" width="546" height="76" rx="6" fill="#d0ebff" stroke="#111" stroke-width="3"/>
+  <text x="250" y="752" font-size="24" font-weight="bold">コード　__TEXT</text>
+  <text x="250" y="783" font-size="20">code: 0x1023284f8（main の命令）</text>
+
+  <rect x="230" y="820" width="546" height="56" rx="6" fill="#ddd" stroke="#111" stroke-width="2"/>
+  <text x="250" y="856" font-size="20">0 から約 4GB は使わせない（0番地を読むと落ちる）</text>
+
+  <line x1="100" y1="860" x2="100" y2="80" stroke="#111" stroke-width="4" marker-end="url(#head)"/>
+  <g font-size="21">
+    <text x="118" y="450">上ほど</text>
+    <text x="118" y="482">番地が</text>
+    <text x="118" y="514">大きい</text>
+  </g>
+</svg>

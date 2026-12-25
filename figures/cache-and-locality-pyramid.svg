@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="640" fill="#fff"/>
+  <text x="24" y="40" font-size="28" font-weight="bold">記憶階層（高性能コアから見た例）</text>
+
+  <line x1="44" y1="600" x2="44" y2="90" stroke="#111" stroke-width="4" marker-end="url(#head)"/>
+  <text x="62" y="96" font-size="22">速い</text>
+  <text x="62" y="124" font-size="22">小さい</text>
+  <text x="62" y="572" font-size="22">遅い</text>
+  <text x="62" y="600" font-size="22">大きい</text>
+
+  <g stroke="#1c4f9c" stroke-width="3">
+    <rect x="290" y="70" width="300" height="92" rx="8" fill="#eef4ff"/>
+    <rect x="240" y="176" width="400" height="92" rx="8" fill="#eef4ff"/>
+    <rect x="200" y="282" width="480" height="92" rx="8" fill="#eef4ff"/>
+    <rect x="170" y="388" width="540" height="92" rx="8" fill="#fff4e0" stroke="#a5590a"/>
+    <rect x="140" y="494" width="600" height="106" rx="8" fill="#f1f1f1" stroke="#555"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="440" y="108" font-size="24" font-weight="bold">レジスタ</text>
+    <text x="440" y="144" font-size="22">64ビット × 31個</text>
+    <text x="440" y="214" font-size="24" font-weight="bold">1次キャッシュ（L1d）</text>
+    <text x="440" y="250" font-size="22">128 KB　約1.3 ns</text>
+    <text x="440" y="320" font-size="24" font-weight="bold">2次キャッシュ（L2）</text>
+    <text x="440" y="356" font-size="22">12 MB　約6 ns</text>
+    <text x="440" y="426" font-size="24" font-weight="bold">メモリ（主記憶）</text>
+    <text x="440" y="462" font-size="22">16 GB　約110 ns</text>
+    <text x="440" y="534" font-size="24" font-weight="bold">ストレージ（SSD）</text>
+    <text x="440" y="570" font-size="22">この章では測らない（さらに遅い）</text>
+  </g>
+</svg>

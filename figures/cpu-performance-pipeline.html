@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif; fill: #111; }
+</style>
+<body>
+<svg id="s" width="800" height="720" viewBox="0 0 800 720"></svg>
+<script>
+// 5段のパイプラインを、時間を横、命令を縦にして描く
+const svg = document.getElementById("s");
+const ns = "http://www.w3.org/2000/svg";
+function el(name, attrs, text) {
+  const e = document.createElementNS(ns, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+const stages = [
+  ["取", "取り出す", "#cfe0ff"],
+  ["解", "解読する", "#ffe2b8"],
+  ["実", "実行する", "#d5f0d0"],
+  ["メ", "メモリを読み書き", "#f3d4ee"],
+  ["書", "結果を書き戻す", "#e6e6e6"],
+];
+const W = 63, H = 46, X = 140;
+function box(col, row, top, s) {
+  const x = X + col * W, y = top + row * (H + 6);
+  el("rect", { x, y, width: W, height: H, fill: stages[s][2], stroke: "#111", "stroke-width": 2 });
+  el("text", { x: x + W / 2, y: y + 32, "text-anchor": "middle", "font-size": 24 }, stages[s][0]);
+}
+function panel(top, title, starts, cycles) {
+  el("text", { x: 24, y: top - 54, "font-size": 26, "font-weight": "bold" }, title);
+  for (let c = 0; c < cycles; c++) {
+    el("text", { x: X + c * W + W / 2, y: top - 12, "text-anchor": "middle", "font-size": 22 }, c + 1);
+  }
+  el("text", { x: 24, y: top - 12, "font-size": 22 }, "サイクル");
+  starts.forEach((start, row) => {
+    el("text", { x: 24, y: top + row * (H + 6) + 31, "font-size": 22 }, `命令${row + 1}`);
+    for (let s = 0; s < 5; s++) box(start + s, row, top, s);
+  });
+}
+panel(90, "重ねない：1命令に5サイクル", [0, 5], 10);
+panel(300, "パイプライン：1サイクルずつずらして重ねる", [0, 1, 2, 3], 8);
+const ly = 560;
+stages.forEach((st, i) => {
+  const x = i < 3 ? 24 + i * 250 : 24 + (i - 3) * 320;
+  const y = i < 3 ? ly : ly + 56;
+  el("rect", { x, y, width: 40, height: 40, fill: st[2], stroke: "#111", "stroke-width": 2 });
+  el("text", { x: x + 20, y: y + 28, "text-anchor": "middle", "font-size": 22 }, st[0]);
+  el("text", { x: x + 50, y: y + 28, "font-size": 22 }, st[1]);
+});
+el("text", { x: 24, y: 696, "font-size": 22 }, "4命令は、重ねなければ20サイクル、重ねれば8サイクル");
+</script>
+</body>
+</html>

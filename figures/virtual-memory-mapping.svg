@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="660" viewBox="0 0 800 660" font-family="'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif" fill="#111">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="800" height="660" fill="#fff"/>
+
+  <g font-size="24" font-weight="bold" text-anchor="middle">
+    <text x="115" y="40">プロセス A</text>
+    <text x="400" y="40">物理メモリ</text>
+    <text x="685" y="40">プロセス B</text>
+  </g>
+  <g font-size="19" text-anchor="middle">
+    <text x="115" y="70">仮想アドレス</text>
+    <text x="400" y="70">16KB ずつの枠</text>
+    <text x="685" y="70">仮想アドレス</text>
+  </g>
+
+  <!-- virtual A -->
+  <g fill="#eef4ff" stroke="#1c4f9c" stroke-width="3">
+    <rect x="20" y="110" width="190" height="66" rx="6"/>
+    <rect x="20" y="266" width="190" height="66" rx="6"/>
+    <rect x="20" y="422" width="190" height="66" rx="6" stroke-dasharray="9 7"/>
+  </g>
+  <!-- virtual B -->
+  <g fill="#fff4e6" stroke="#a84300" stroke-width="3">
+    <rect x="590" y="110" width="190" height="66" rx="6"/>
+    <rect x="590" y="266" width="190" height="66" rx="6"/>
+    <rect x="590" y="422" width="190" height="66" rx="6" stroke-dasharray="9 7"/>
+  </g>
+  <g font-size="21" font-family="Menlo, monospace" text-anchor="middle">
+    <text x="115" y="151">0x100000000</text>
+    <text x="115" y="307">0x100004000</text>
+    <text x="115" y="463">0x100008000</text>
+    <text x="685" y="151">0x100000000</text>
+    <text x="685" y="307">0x100004000</text>
+    <text x="685" y="463">0x100008000</text>
+  </g>
+  <g font-size="18" text-anchor="middle">
+    <text x="115" y="514">対応なし（未使用）</text>
+    <text x="685" y="514">対応なし（未使用）</text>
+  </g>
+
+  <!-- physical -->
+  <g stroke="#111" stroke-width="2" fill="#f3f3f3">
+    <rect x="310" y="90" width="180" height="70"/>
+    <rect x="310" y="160" width="180" height="70"/>
+    <rect x="310" y="230" width="180" height="70"/>
+    <rect x="310" y="300" width="180" height="70"/>
+    <rect x="310" y="370" width="180" height="70"/>
+    <rect x="310" y="440" width="180" height="70"/>
+  </g>
+  <g font-size="21" text-anchor="middle">
+    <text x="400" y="133">A のページ</text>
+    <text x="400" y="203">B のページ</text>
+    <text x="400" y="273">ほかのプロセス</text>
+    <text x="400" y="343">B のページ</text>
+    <text x="400" y="413">A のページ</text>
+    <text x="400" y="483">空き</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#111" stroke-width="3" fill="none">
+    <path d="M210,143 L306,128" marker-end="url(#head)"/>
+    <path d="M210,299 L306,404" marker-end="url(#head)"/>
+    <path d="M590,143 L494,195" marker-end="url(#head)"/>
+    <path d="M590,299 L494,336" marker-end="url(#head)"/>
+  </g>
+
+  <rect x="20" y="546" width="760" height="94" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
+  <g font-size="21">
+    <text x="40" y="584">矢印の対応は、プロセスごとの「ページ表」に書かれている</text>
+    <text x="40" y="619">同じ仮想アドレスでも、A と B で指す物理の枠が違う（番地と並びは例）</text>
+  </g>
+</svg>

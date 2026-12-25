@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif; fill: #111; }
+</style>
+<body>
+<svg id="s" width="800" height="780" viewBox="0 0 800 780"></svg>
+<script>
+// アムダールの法則の曲線に、M1 での実測（5回の中央の値）を重ねる
+const series = [
+  { p: 1.0, label: "並列 100%", color: "#1c4f9c", dash: "", shape: "circle", measured: { 1: 1, 2: 1.97, 4: 3.70, 8: 5.44 } },
+  { p: 0.9, label: "並列 90%", color: "#a5590a", dash: "14 7", shape: "square", measured: { 1: 1, 2: 1.80, 4: 2.95, 8: 4.00 } },
+  { p: 0.5, label: "並列 50%", color: "#2e7d32", dash: "4 6", shape: "triangle", measured: { 1: 1, 2: 1.32, 4: 1.58, 8: 1.68 } },
+];
+const svg = document.getElementById("s");
+const ns = "http://www.w3.org/2000/svg";
+function el(name, attrs, text) {
+  const e = document.createElementNS(ns, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+const X = (n) => 100 + (n - 1) * (650 / 7);
+const Y = (s) => 600 - (s - 1) * (520 / 7);
+el("text", { x: 24, y: 40, "font-size": 26, "font-weight": "bold" }, "速くなる倍率（線は式、点は実測）");
+for (let i = 1; i <= 8; i++) {
+  el("line", { x1: X(1), x2: X(8), y1: Y(i), y2: Y(i), stroke: "#ddd", "stroke-width": 1 });
+  el("text", { x: X(1) - 16, y: Y(i) + 8, "text-anchor": "end", "font-size": 22 }, `${i}倍`);
+  el("text", { x: X(i), y: 636, "text-anchor": "middle", "font-size": 22 }, i);
+}
+el("line", { x1: X(1), x2: X(8), y1: Y(1), y2: Y(1), stroke: "#111", "stroke-width": 2 });
+el("line", { x1: X(1), x2: X(1), y1: Y(1), y2: Y(8), stroke: "#111", "stroke-width": 2 });
+el("text", { x: X(4.5), y: 674, "text-anchor": "middle", "font-size": 22 }, "コア数（GOMAXPROCS）");
+el("line", { x1: X(4), x2: X(4), y1: Y(1), y2: Y(8), stroke: "#777", "stroke-width": 2, "stroke-dasharray": "3 5" });
+el("text", { x: X(4) - 10, y: Y(7.7), "text-anchor": "end", "font-size": 20 }, "高性能コアは4つ");
+function marker(shape, x, y, color) {
+  const a = { fill: color, stroke: "#fff", "stroke-width": 2 };
+  // 100% の丸は白抜きにして、下の四角が見えるようにする
+  if (shape === "circle") el("circle", { cx: x, cy: y, r: 13, fill: "none", stroke: color, "stroke-width": 4 });
+  if (shape === "square") el("rect", { x: x - 7, y: y - 7, width: 14, height: 14, ...a });
+  if (shape === "triangle") el("path", { d: `M${x},${y - 12} L${x + 11},${y + 8} L${x - 11},${y + 8} Z`, ...a });
+}
+series.forEach((s, i) => {
+  let d = "";
+  for (let n = 1; n <= 8.001; n += 0.1) {
+    d += `${d ? "L" : "M"}${X(n)},${Y(1 / (1 - s.p + s.p / n))} `;
+  }
+  el("path", { d, fill: "none", stroke: s.color, "stroke-width": 4, "stroke-dasharray": s.dash });
+  const lx = 40 + i * 250, ly = 730;
+  el("line", { x1: lx, x2: lx + 70, y1: ly, y2: ly, stroke: s.color, "stroke-width": 4, "stroke-dasharray": s.dash });
+  marker(s.shape, lx + 35, ly, s.color);
+  el("text", { x: lx + 84, y: ly + 8, "font-size": 22 }, s.label);
+});
+// 点は線の後に描く。白抜きの丸を最後にする
+[...series].reverse().forEach((s) => {
+  for (const n in s.measured) marker(s.shape, X(+n), Y(s.measured[n]), s.color);
+});
+</script>
+</body>
+</html>

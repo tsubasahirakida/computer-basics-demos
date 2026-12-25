@@ -10,6 +10,8 @@ Zenn の本「コンピュータの基礎を『手元の Mac で動かして』�
 - Command Line Tools（`xcode-select --install`）
 - Go 1.27
 - Docker（Linux の中を見る章だけ）
+- Rosetta（第6章で Intel 向けのバイナリを動かす所だけ）
+- Node.js 22.18 以降（任意。`.ts` のデモを動かす所だけ）
 
 ## 実行のしかた
 
